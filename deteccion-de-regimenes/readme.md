@@ -24,8 +24,6 @@ Para ejecutar el proyecto en **Google Colab** o en un entorno local de Python se
 
 * `src/` o cuaderno principal (`.ipynb` / `.py`): Implementación de la proyección de regímenes, simulaciones y cálculo de métricas.
 * `docs/` o documento teórico: Fundamentación conceptual, justificación del problema, metodología paso a paso y análisis de resultados.
-* `data/` (o enlace/muestra si aplica): Insumos de datos utilizados o documentación de origen y extracción.
-* `outputs/` o `figuras/`: Gráficas, tablas o resultados generados al ejecutar el proyecto.
 
 ## Guía paso a paso de ejecución
 
