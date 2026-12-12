@@ -9,11 +9,7 @@ El objetivo principal es garantizar la integridad, trazabilidad y reproducibilid
 
 ## 2. Estructura de la Carpeta
 * `FINRISK_DB_Colab.ipynb`: Notebook en Python con la conexión a la base de datos, carga de series históricas, consultas analíticas y validación de resultados.
-* `FINRISK_DB.sql`: Script SQL con la definición del esquema relacional (tablas, llaves primarias y foráneas) y consultas estructuradas.
-* `finrisk.db`: Base de datos SQLite poblada y lista para consulta directa.
-* `ER_FINRISK_DB.png`: Diagrama Entidad-Relación (ER) que muestra la arquitectura y relaciones entre tablas.
 * `Sistema de análisis y gestión de...` *(documento teórico)*: Documento teórico y metodológico con la justificación del proyecto (porqué y para qué), modelo de datos y desarrollo paso a paso (cómo).
-* `CMO-Historical-Data-Monthly.xlsx`: Fuente de datos histórica mensual de precios de materias primas del Banco Mundial.
 
 ---
 
