@@ -1,36 +1,44 @@
-# Detección de regímenes de mercado y anomalías en series financieras con modelos ocultos de Markov
+# Proyección de regímenes estocásticos y de mercado
 
-Proyecto de Ciencia de Datos y Actuaría enfocado en la modelación de cambios de régimen y detección de observaciones atípicas en series de rendimientos financieros mediante un **Modelo Oculto de Markov (HMM)** con emisiones gaussianas estimado con el algoritmo **Esperanza-Maximización (Baum-Welch)**[cite: 7, 8].
+Repositorio enfocado en el modelado, la proyección y el análisis de regímenes para series financieras y dinámicas estocásticas. El proyecto examina cómo cambian la volatilidad, la persistencia y el comportamiento del riesgo entre distintos estados o regímenes, integrando simulación computacional y evaluación cuantitativa para respaldar decisiones y pruebas de sensibilidad.
 
-## Descripción general
+> **Alcance y supuestos:** Los escenarios, parámetros o muestras utilizadas en este repositorio tienen fines académicos, metodológicos y de análisis cuantitativo. No constituyen asesoría financiera, recomendación de inversión ni pronóstico de mercado garantizado.
 
-Los modelos estadísticos ajustados sobre periodos de baja volatilidad suelen perder validez cuando cambia la estructura del mercado[cite: 7]. Siguiendo el enfoque de cadenas de Markov con cambios de régimen y asignación de activos, este proyecto separa estados latentes de calma y crisis y evalúa su comportamiento frente a anomalías y riesgo de cola[cite: 7].
+## Objetivo y enfoque técnico
 
-El trabajo se divide en tres bloques principales[cite: 7, 8]:
-1. **Experimento sintético con verdad conocida:** Simulación de series de 2,500 días (~10 años) con dos regímenes y 25 anomalías inyectadas de $\pm 6\sigma$ del régimen vigente para evaluar recuperación de parámetros, clasificación de estados, estabilidad en 100 réplicas y tratamiento de atípicos como datos faltantes[cite: 7, 8].
-2. **Datos reales (S&P 500, 1999–2018):** Análisis de 5,030 rendimientos logarítmicos diarios en porcentaje del S&P 500 (incluyendo la burbuja puntocom y la crisis de 2008), comparación con recesiones del NBER, selección de número de estados con **BIC** ($K=1,2,3$) y análisis de días con menor valor $p$ predictivo[cite: 7, 8].
-3. **Prueba de utilidad:** Comparación del **Valor en Riesgo (VaR)** diario al 99 % y prueba de cobertura incondicional de **Kupiec** entre especificaciones normales y HMM (fijos y reestimados anualmente) en 2007–2009 y 2010–2018, además de una regla simple de alerta de régimen fuera de muestra (2007–2018)[cite: 7, 8].
+El objetivo del proyecto es estructurar un flujo reproducible para proyectar comportamientos bajo distintos regímenes y contrastar cómo responden las métricas de riesgo o las trayectorias simuladas ante cambios de estado.
 
-## Metodología y componentes clave
+* **Identificación y proyección de regímenes:** Caracterización de estados de mercado o volatilidad (por ejemplo, baja volatilidad/calma, transición/normal y alta volatilidad/estrés) y proyección de trayectorias o métricas condicionadas al régimen.
+* **Simulación y cuantificación de riesgo:** Generación de escenarios estocásticos, evaluación de dispersión, colas o métricas de riesgo y análisis de sensibilidad entre regímenes.
+* **Reproducibilidad y validación:** Organización modular del código, control de semilla aleatoria cuando aplica, uso de rutas relativas y contraste frente a referencias o supuestos base.
 
-* **Estimación y decodificación:** Cálculo de log-verosimilitud con algoritmo hacia adelante escalado, probabilidades suavizadas con hacia atrás, estimación de parámetros $(\pi, A, \mu, \sigma)$ por Baum-Welch con múltiples inicios aleatorios y trayectoria más probable mediante Viterbi[cite: 7, 8].
-* **Detección y manejo de anomalías:**
-  * *Detector en línea (causal):* Marca observaciones con valor $p$ predictivo bilateral $< 0.001$ a partir de la mezcla predictiva a un paso[cite: 7, 8].
-  * *Detector fuera de línea:* Identifica excursiones aisladas de un día a crisis en Viterbi o residuos estandarizados $> 4$ respecto del estado suavizado, marginalizando los días marcados (`B[mask, :] = 1.0`) y excluyéndolos del paso M al reestimar[cite: 7, 8].
-* **Evaluación actuarial / de riesgo:** Cuantil del 1 % de la distribución predictiva para VaR al 99 %, contraste estadístico $LR \sim \chi^2_1$ de Kupiec y comparación de estrategia de salida a efectivo (`P(alta vol.) > 0.5`) frente a comprar y mantener (sin costos de transacción ni rendimiento del efectivo)[cite: 7, 8].
+## Requisitos del entorno y software
+
+Para ejecutar el proyecto en **Google Colab** o en un entorno local de Python se requieren las siguientes herramientas y librerías:
+
+* **Entorno:** Google Colab o Python 3 compatible con los scripts o cuadernos del repositorio.
+* **Librerías de Python:** `numpy`, `pandas`, `scipy` y `matplotlib` (instalar en entorno local con `pip install numpy pandas scipy matplotlib` si no están disponibles).
+* **Archivos del proyecto:** Código principal (`.ipynb` o `.py`), documento teórico/metodológico y carpeta o referencia de datos/salidas.
 
 ## Estructura del repositorio
 
-* `Proyecto_Deteccion_Regimenes_HMM.docx` — Documento académico con marco teórico, metodología, resultados, discusión, limitaciones y referencias[cite: 7].
-* `Proyecto_Deteccion_Regimenes_HMM.ipynb` — Cuaderno de Google Colab con la implementación propia en NumPy/Numba, validación frente a `hmmlearn`, experimentos sintéticos, análisis del S&P 500 y pruebas de VaR/alerta[cite: 7, 8].
-* `figuras/` — Directorio generado automáticamente al ejecutar el cuaderno para almacenar las gráficas producidas[cite: 8].
+* `src/` o cuaderno principal (`.ipynb` / `.py`): Implementación de la proyección de regímenes, simulaciones y cálculo de métricas.
+* `docs/` o documento teórico: Fundamentación conceptual, justificación del problema, metodología paso a paso y análisis de resultados.
+* `data/` (o enlace/muestra si aplica): Insumos de datos utilizados o documentación de origen y extracción.
+* `outputs/` o `figuras/`: Gráficas, tablas o resultados generados al ejecutar el proyecto.
 
-## Reproducibilidad y ejecución
+## Guía paso a paso de ejecución
 
-* **Datos:** La serie diaria del S&P 500 (4 de enero de 1999 al 31 de diciembre de 2018) proviene del paquete `arch`, por lo que no requiere descargas externas manuales[cite: 7, 8]. Las simulaciones utilizan semillas fijas[cite: 7, 8].
-* **Dependencias principales:** `numpy`, `pandas`, `matplotlib`, `scipy`, `arch`, `hmmlearn` y `numba` (opcional, acelera los bucles compilados con `@njit`)[cite: 7, 8].
-* **En Google Colab:** Abre `Proyecto_Deteccion_Regimenes_HMM.ipynb` y ejecuta *Entorno de ejecución > Ejecutar todo*; la celda inicial instala `arch` y `hmmlearn` si no están disponibles y crea la carpeta `figuras/`[cite: 8].
+1. **Obtener el repositorio:** Clona o descarga el repositorio en tu máquina o ábrelo en Google Colab.
+2. **Preparar el entorno:** Verifica que estén instaladas `numpy`, `pandas`, `scipy` y `matplotlib` (en Google Colab suelen venir preinstaladas).
+3. **Configurar rutas y datos:** Asegúrate de trabajar desde la raíz del repositorio usando rutas relativas (por ejemplo, `./data/...`) para evitar errores por rutas locales absolutas.
+4. **Ejecutar el código:** Corre las celdas o el script principal en orden (en Google Colab: **Entorno de ejecución > Ejecutar todo**).
+5. **Revisar salidas:** Inspecciona las gráficas, tablas y métricas generadas y compáralas con el desarrollo metodológico del documento teórico.
 
-## Limitaciones y extensiones futuras
+## Datos y fuentes de insumos
 
-Entre las limitaciones señaladas en el estudio se encuentran las emisiones gaussianas con parámetros constantes por ventana, probabilidades de transición homogéneas en el tiempo, el corte temporal de la muestra real en 2018 y la ausencia de costos de transacción en la regla de alerta[cite: 7]. Como extensiones naturales se plantean distribuciones de colas pesadas (como $t$ de Student), transiciones dependientes de variables macroeconómicas/financieras y aplicaciones a mercados o series de México[cite: 7].
+Si el proyecto emplea series históricas o conjuntos de datos externos, colócalos en la carpeta correspondiente del repositorio o documenta aquí su fuente oficial, fecha de corte y script o procedimiento de extracción. Si la base de datos supera el límite de `100 MB` de GitHub, incluye una muestra representativa en el repositorio y agrega el enlace directo de descarga (Drive, portal oficial o fuente correspondiente). Si utiliza parámetros o series simuladas/sintéticas, indícalo expresamente en esta sección.
+
+## Limitaciones y trabajo futuro
+
+Los modelos de regímenes dependen de la definición de estados, el periodo muestral, la frecuencia de los datos y los supuestos de transición o simulación elegidos; cambios estructurales abruptos o supuestos simplificadores pueden limitar su validez fuera de muestra. Como líneas futuras se contemplan la ampliación a más regímenes o variables, la validación fuera de muestra y el refinamiento de la calibración o de las métricas de riesgo.
