@@ -25,7 +25,6 @@ Para ejecutar el proyecto completo en **Google Colab** o en un entorno local de 
 
 * `Proyecto_Tasas_Interes_Bonos_Derivados.ipynb`: Cuaderno principal con la simulación, tablas comparativas, pruebas de convergencia y generación de gráficas
 * `Proyecto_Tasas_Interes_Bonos_Derivados.docx`: Documento teórico y metodológico con marco conceptual, supuestos, resultados, limitaciones y referencias
-* `figuras/`: Directorio creado automáticamente al correr el cuaderno para guardar las imágenes generadas[cite: 8, 9]
 
 ## Guía paso a paso de ejecución
 
